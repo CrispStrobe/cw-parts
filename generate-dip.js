@@ -438,17 +438,6 @@ const PIN_MAPS = [
     ],
     _note: 'National Semiconductor DAC0832 8-bit double-buffered multiplying DAC. DIP-20. Data d0-d7, input latch strobes csb/wr1b, transfer strobes xferb/wr2b, ile, vref and current outputs iout1/iout2 plus feedback rfbb. Pinout audited against the DAC0832 datasheet.',
   },
-  // NE2000 ISA Ethernet card (modelled address/data side). The dp8390
-  // register window is exposed on csb/a0-a4/d0-d7/irq; the three nc pins
-  // complete a 20-pin DIP carrier consistent with the engine's 17 terminals.
-  {
-    kind: 'ne2000', pinCount: 20, label: 'NE2000', sublabel: 'ISA NIC',
-    pins: [
-      'csb','a0','a1','a2','a3','a4','d0','d1','d2','d3',
-      'd4','d5','d6','d7','irq','vcc','gnd','nc1','nc2','nc3',
-    ],
-    _note: 'NE2000-compatible ISA Ethernet card, address/data register side: csb, a0-a4, d0-d7, irq, vcc and gnd. DIP-20 carrier art; the three trailing nc pins are package fill and not terminals of the engine model. Pinout matches bw-board retro-dips NE2000_CARD.',
-  },
   // Intel 8088 CPU. Same de-multiplexed teaching layout as the 8086 (the
   // extractor treats them identically — it reads a0-a19 and mio, and the
   // 8-bit vs 16-bit data bus does not affect address decode).
