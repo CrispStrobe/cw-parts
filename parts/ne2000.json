@@ -1,6 +1,6 @@
 {
   "kind": "ne2000",
-  "w": 146,
+  "w": 132,
   "h": 38,
   "dip": {
     "label": "NE2000",
@@ -54,27 +54,27 @@
     },
     {
       "name": "d3",
-      "x": 136,
-      "y": 38
+      "x": 10,
+      "y": 0
     },
     {
       "name": "d4",
-      "x": 136,
+      "x": 24,
       "y": 0
     },
     {
       "name": "d5",
-      "x": 122,
+      "x": 38,
       "y": 0
     },
     {
       "name": "d6",
-      "x": 108,
+      "x": 52,
       "y": 0
     },
     {
       "name": "d7",
-      "x": 94,
+      "x": 66,
       "y": 0
     },
     {
@@ -84,30 +84,15 @@
     },
     {
       "name": "vcc",
-      "x": 66,
+      "x": 94,
       "y": 0
     },
     {
       "name": "gnd",
-      "x": 52,
-      "y": 0
-    },
-    {
-      "name": "nc1",
-      "x": 38,
-      "y": 0
-    },
-    {
-      "name": "nc2",
-      "x": 24,
-      "y": 0
-    },
-    {
-      "name": "nc3",
-      "x": 10,
+      "x": 108,
       "y": 0
     }
   ],
   "variants": null,
-  "_note": "NE2000-compatible ISA Ethernet card, address/data register side: csb, a0-a4, d0-d7, irq, vcc and gnd. DIP-20 carrier art; the three trailing nc pins are package fill and not terminals of the engine model. Pinout matches bw-board retro-dips NE2000_CARD."
+  "_note": "NE2000-compatible ISA Ethernet card, address/data register side: csb, a0-a4, d0-d7, irq, vcc and gnd. 17-terminal breadboard-pitch carrier art; terminal names match bw-board retro-dips NE2000_CARD."
 }
