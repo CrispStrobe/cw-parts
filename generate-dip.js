@@ -451,6 +451,49 @@ const PIN_MAPS = [
     ],
     _note: 'Intel 8088 CPU (8-bit external bus). DIP-40. SIMPLIFIED TEACHING PART, same de-multiplexed a0-a19 + mio layout as the 8086 part — the extractor reads a0-a19 and mio and treats the two identically. The Tier A reference build (TIERA8088) uses this CPU.',
   },
+
+  // Intel 8085A CPU, DIP-40 teaching pin surface. The engine models the
+  // multiplexed AD0-AD7/A8-A15 bus and external 74HC373 ALE latch; this
+  // sidecar exposes the engine signal names so a drawn 8085 trainer can be
+  // seated, probed and extracted.
+  {
+    kind: 'i8085', pinCount: 40, label: '8085', sublabel: 'CPU',
+    pins: [
+      'vss','x1','x2','reset_out','sod','sid','trap','rst75','rst65','rst55',
+      'intr','ready','hold','hlda','clk_out','reset','clk','ale','iom','rdb',
+      'vcc','wrb','a8','a9','a10','a11','a12','a13','a14','a15',
+      'ad7','ad6','ad5','ad4','ad3','ad2','ad1','ad0','nc1','nc2',
+    ],
+    _note: 'Intel 8085A CPU, DIP-40 teaching pin surface. Signal names match bw-board i8085.js/i8085-adapter.js and the 8085 trainer circuits: multiplexed ad0-ad7 with ale, high address a8-a15, separate iom/rdb/wrb strobes and vectored interrupt pins. Package pin order is simplified for breadboard teaching, not a datasheet reproduction.',
+  },
+
+  // RCA CDP1802 COSMAC, DIP-40 teaching pin surface. Front-panel ELF
+  // signals: Q output, EF1-EF4 switches, 8-bit address/memory lines and
+  // data bus. Matches bw-board cdp1802.js/i8085-style adapter bridge.
+  {
+    kind: 'cdp1802', pinCount: 40, label: 'CDP1802', sublabel: 'COSMAC',
+    pins: [
+      'vss','clk','xtal','clearb','waitb','mrdb','mwrb','tpa','tpb','sc0',
+      'sc1','q','ef1','ef2','ef3','ef4','dma_in','dma_out','intb','runb',
+      'vcc','loadb','nc1','ma0','ma1','ma2','ma3','ma4','ma5','ma6',
+      'ma7','d0','d1','d2','d3','d4','d5','d6','d7','nc2',
+    ],
+    _note: 'RCA CDP1802 COSMAC, DIP-40 teaching pin surface. Signal names match bw-board cdp1802.js and the ELF front-panel example: q output, ef1-ef4 switch inputs, ma0-ma7 memory address, d0-d7 data, clearb/runb/loadb control. Package pin order is simplified for breadboard teaching, not a datasheet reproduction.',
+  },
+
+  // Motorola MC6809 CPU, DIP-40 teaching pin surface. 16-bit address bus,
+  // 8-bit data bus, R/W and the bus-control names the trainer extractor
+  // reads. Package order is simplified for breadboard teaching.
+  {
+    kind: 'm6809', pinCount: 40, label: 'MC6809', sublabel: 'CPU',
+    pins: [
+      'vss','clk','resetb','rwb','a0','a1','a2','a3','a4','a5',
+      'a6','a7','a8','a9','a10','a11','a12','a13','a14','a15',
+      'vcc','d0','d1','d2','d3','d4','d5','d6','d7','nc1',
+      'nc2','nc3','nc4','nc5','nc6','nc7','nc8','nc9','nc10','nc11',
+    ],
+    _note: 'Motorola MC6809 CPU, DIP-40 teaching pin surface. Signal names match bw-board m6809-trainer.js and the M6809 card-trainer extractor: a0-a15 address, d0-d7 data, rwb read/write, clk and resetb. Package pin order is simplified for breadboard teaching, not a datasheet reproduction.',
+  },
 ];
 
 // ── Main ────────────────────────────────────────────────────────────
