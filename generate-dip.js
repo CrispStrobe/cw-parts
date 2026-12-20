@@ -402,6 +402,53 @@ const PIN_MAPS = [
     _note: 'Intel 8086 CPU. DIP-40. SIMPLIFIED TEACHING PART presenting de-multiplexed address a0-a19 and M/IO# (mio) — the extractor reads exactly these. The real 8086 multiplexes AD0-AD15/A16-A19 behind ALE and needs a 74LS373 latch; that realism is a bw-board E6 roadmap lesson, not this part. d0-d7 shown as the wiring data stub.',
   },
 
+  // Motorola MC6820/MC6821 PIA, DIP-40. Pinout matches bw-board
+  // retro-dips MC6821 terminal order and the 6502 extractor's cs0/cs1/cs2b,
+  // rs0/rs1, rw and port names.
+  {
+    kind: 'mc6821', pinCount: 40, label: '6821', sublabel: 'PIA',
+    pins: [
+      'vss','pa0','pa1','pa2','pa3','pa4','pa5','pa6','pa7','pb0',
+      'pb1','pb2','pb3','pb4','pb5','pb6','pb7','cb1','cb2','vcc',
+      'rw','cs0','cs2b','cs1','e','d7','d6','d5','d4','d3',
+      'd2','d1','d0','resb','rs1','rs0','irqb','irqa','ca2','ca1',
+    ],
+    _note: 'Motorola MC6820/MC6821 Peripheral Interface Adapter. DIP-40. Three-chip selects cs0/cs1/cs2b, register selects rs1/rs0, R/W rw and enable e; ports PA/PB each with DDRA/DDRB and control lines CA1/CA2/CB1/CB2. Pinout audited against the Motorola MC6821 datasheet.',
+  },
+  // National ADC0809 8-bit 8-channel ADC, DIP-28. Analog inputs in0-in7,
+  // mux address a0-a2, ALE/START/EOC/OE and data d0-d7. Pinout matches
+  // bw-board retro-dips and the 8086 extractor's terminal names.
+  {
+    kind: 'adc0809', pinCount: 28, label: 'ADC0809', sublabel: '8-BIT ADC',
+    pins: [
+      'in3','in4','in5','in6','in7','start','eoc','d3','oe','clk',
+      'vcc','vrefp','gnd','d1','d2','vrefm','d0','d4','d5','d6',
+      'd7','ale','a2','a1','a0','in0','in1','in2',
+    ],
+    _note: 'National Semiconductor ADC0809 8-bit, 8-channel multiplying ADC. DIP-28. Analog inputs in0-in7, mux address a0-a2, ALE/START/EOC/OE control and d0-d7 data; vrefp/vrefm are the differential reference. Pinout audited against the ADC0809 datasheet.',
+  },
+  // National DAC0832 8-bit double-buffered multiplying DAC, DIP-20.
+  // csb/wr1b stage input, xferb/wr2b/ile transfer, d0-d7 data, vref and
+  // iout1/iout2 analog output; terminal names match bw-board retro-dips.
+  {
+    kind: 'dac0832', pinCount: 20, label: 'DAC0832', sublabel: '8-BIT DAC',
+    pins: [
+      'csb','wr1b','gnd','d3','d2','d1','d0','vref','rfbb','gnd2',
+      'iout1','iout2','d7','d6','d5','d4','xferb','wr2b','ile','vcc',
+    ],
+    _note: 'National Semiconductor DAC0832 8-bit double-buffered multiplying DAC. DIP-20. Data d0-d7, input latch strobes csb/wr1b, transfer strobes xferb/wr2b, ile, vref and current outputs iout1/iout2 plus feedback rfbb. Pinout audited against the DAC0832 datasheet.',
+  },
+  // NE2000 ISA Ethernet card (modelled address/data side). The dp8390
+  // register window is exposed on csb/a0-a4/d0-d7/irq; the three nc pins
+  // complete a 20-pin DIP carrier consistent with the engine's 17 terminals.
+  {
+    kind: 'ne2000', pinCount: 20, label: 'NE2000', sublabel: 'ISA NIC',
+    pins: [
+      'csb','a0','a1','a2','a3','a4','d0','d1','d2','d3',
+      'd4','d5','d6','d7','irq','vcc','gnd','nc1','nc2','nc3',
+    ],
+    _note: 'NE2000-compatible ISA Ethernet card, address/data register side: csb, a0-a4, d0-d7, irq, vcc and gnd. DIP-20 carrier art; the three trailing nc pins are package fill and not terminals of the engine model. Pinout matches bw-board retro-dips NE2000_CARD.',
+  },
   // Intel 8088 CPU. Same de-multiplexed teaching layout as the 8086 (the
   // extractor treats them identically — it reads a0-a19 and mio, and the
   // 8-bit vs 16-bit data bus does not affect address decode).
