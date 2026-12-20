@@ -494,6 +494,28 @@ const PIN_MAPS = [
     ],
     _note: 'Motorola MC6809 CPU, DIP-40 teaching pin surface. Signal names match bw-board m6809-trainer.js and the M6809 card-trainer extractor: a0-a15 address, d0-d7 data, rwb read/write, clk and resetb. Package pin order is simplified for breadboard teaching, not a datasheet reproduction.',
   },
+
+  // Zilog Z8430 CTC timer/counter card, 28-pin DIP teaching surface.
+  {
+    kind: 'z80_ctc', pinCount: 28, label: 'Z8430', sublabel: 'CTC',
+    pins: [
+      'vss','csb','a0','a1','d0','d1','d2','d3','d4','d5','d6','d7','iorqb','intb',
+      'vcc','rdb','wrb','m1b','ce0','ce1','nc1','nc2','nc3','nc4','nc5','nc6','nc7','nc8',
+    ],
+    _note: 'Zilog Z8430 CTC four-channel counter/timer, DIP-28 teaching pin surface. Engine port kind ctc is configured by z80-machine.js; extractor reads csb, iorqb and a0/a1. Package order simplified for breadboard teaching.',
+  },
+
+  // 8-bit CompactFlash True-IDE task-file card, 40-pin teaching surface.
+  {
+    kind: 'compactflash8', pinCount: 40, label: 'CF8', sublabel: '8-BIT CF',
+    pins: [
+      'vss','csb','rdb','wrb','a0','a1','a2','d0','d1','d2','d3','d4','d5','d6','d7','irq',
+      'nc1','nc2','nc3','nc4',
+      'vcc','nc5','nc6','nc7','nc8','nc9','nc10','nc11','nc12','nc13','nc14','nc15','nc16','nc17',
+      'nc18','nc19','nc20','nc21','nc22','nc23',
+    ],
+    _note: '8-bit CompactFlash True-IDE task-file card (eight register offsets) on a 40-pin teaching surface. Engine port kind cf8 is configured by z80-machine.js; extractor reads csb and a0-a2. Package order simplified for breadboard teaching.',
+  },
 ];
 
 // ── Main ────────────────────────────────────────────────────────────
