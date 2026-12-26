@@ -881,3 +881,12 @@ breakout's single header (VCC, GND, SCL, SDA, ADDR).
 | # | Kind slug | Name EN / DE | Terminals | Engine | Art |
 |---|-----------|-------------|-----------|--------|-----|
 | 277 | `bh1750` | BH1750 light sensor (GY-302) / BH1750-Lichtsensor (GY-302) | vcc, gnd, sda, scl, addr | modeled | done |
+
+### Memory: AS6C4008 static RAM (2026-12-26)
+
+Added for the memory above 1 MiB of the wired 386DX PC. Terminal names are
+cw-board's (`as6c4008`, src/experimental/latched-memory-components.js).
+
+| # | Kind slug | Name EN / DE | Terminals | Engine | Art |
+|---|-----------|-------------|-----------|--------|-----|
+| 278 | `as6c4008` | AS6C4008 SRAM, 512K x 8 / AS6C4008-SRAM, 512K x 8 | a0-a18, d0-d7, csb, oeb, web, vcc, gnd | experimental, digital board only | done |

@@ -516,6 +516,16 @@ const PIN_MAPS = [
     ],
     _note: '8-bit CompactFlash True-IDE task-file card (eight register offsets) on a 40-pin teaching surface. Engine port kind cf8 is configured by z80-machine.js; extractor reads csb and a0-a2. Package order simplified for breadboard teaching.',
   },
+
+  // Alliance AS6C4008 SRAM, 32-pin DIP
+  {
+    kind: 'as6c4008', pinCount: 32, label: 'AS6C4008', sublabel: 'SRAM',
+    pins: [
+      'a18','a16','a14','a12','a7','a6','a5','a4','a3','a2','a1','a0','d0','d1','d2','gnd',
+      'd3','d4','d5','d6','d7','csb','a10','oeb','a11','a9','a8','a13','web','a17','a15','vcc',
+    ],
+    _note: 'AS6C4008 512K x 8 static RAM. Pin table from the SOP/P-DIP figure of the Alliance AS6C4008 datasheet (v1.4, August 2009). DIP-32 package. 19-bit address bus (A0-A18), 8-bit data bus (D0-D7). Control: CSB (pin 22, CE#), OEB (pin 24, OE#), WEB (pin 29, WE#). GND=pin 16, VCC=pin 32.',
+  },
 ];
 
 // ── Main ────────────────────────────────────────────────────────────
